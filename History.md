@@ -41,3 +41,15 @@
 最大單題增益：ex285 +21.0（補到缺的 2 個淺深度）、ex299 +6.9、ex251 +6.3、ex268 +4.4、ex215 +4.1。
 
 同一晚還修掉一個記錄完整性問題：`ladder/ex275/points.tsv` 有 25 個點指向 `/tmp/isq/…`（isqrt session 的暫存，其他機器不存在），已搬進 `ladder/fam/ex275/aig/isq/` 並改寫路徑。
+
+## 2026-12-14 深夜：ex206 的語意資料通路（range reduction + Horner）
+
+背景：bf16/fp16 超越函數我們只有表解（31,198@29），VBS 是 7,892@358，量到的輸出錐共享度 9.4x vs 我們的 1.4x，證明它是算術電路。
+
+- `gen/fptrig_proto.py`：定點模型，**0/65,536** 逐位元對 `ref/ex206.py`。關鍵：常數要 34 位小數（26 位錯 60 個）、級數要**四項**（三項錯 6 個）、**不需要 leading-zero 正規化**
+- `gen/fptrig_aig.py`：長成 AIG，`&cec` 對 `data/truth/ex206.truth` 全部 equivalent
+  - 第一輪 17,721@288 → 第二輪 **14,895@237**（16,131@221、14,029@446）
+  - ex206 分數 33.30 → 43.03 → **52.68**
+- 兩個「看起來很大」的方向被量測否決：quarter-quadrant octant（要 (cos±sin)/√2，淨值 ≈0）、Booth radix-4（執行期補數使每個 pp cell 多一個 XOR，淨值 ≈ −1.4k 但多一級 recode）
+- 這個 class 的實測地板約 **14k AND**：逐位元正確逼出 K=26/Q=23，一個 partial product ≈ 8 AND
+- 還沒解決：中段（深度 31→221）是空的，所以階數掉到 9；要補需要不同加法器拓撲的變體或 carry-save 鏈
