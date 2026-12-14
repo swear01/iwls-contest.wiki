@@ -34,6 +34,7 @@
 | 頁 | 內容 |
 |---|---|
 | [Method](Method) | 計分定義、band assignment、家族與旋鈕、GPU 階段、驗證規則 |
+| [Analysis](Analysis) | 100 題按函數類型的普查、哪一類最貴、為什麼語意族沒進前緣 |
 | [Results](Results) | 兩張比較圖、100 題完整表格、最好與最差 |
 | [Reproduce](Reproduce) | 從 live tree 重跑全部數字的指令 |
 | [History](History) | 2026-12-14 的 GPU 補跑、平滑輪與紀錄修正 |
