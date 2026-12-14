@@ -20,7 +20,15 @@ python3 scripts/report_tex.py                    # -> report/fronts.tex
 cd report && pdflatex fronts.tex && pdflatex fronts.tex   # -> fronts.pdf
 ```
 
-## GPU 階段
+## 種子與 GPU 階段
+
+```sh
+cd ~/aig-round6/iwls-ladder
+python3 scripts/build_seeds.py run/smooth/seeds-a-vbs.tsv --host a --part head --take 3
+python3 scripts/build_seeds.py run/smooth/seeds-a-plus.tsv --host a --part tail
+# --host b 給另一台機器；tag 是深度，必須唯一，否則 polish_compare 直接拒收
+```
+
 
 ```sh
 cd ~/iwls-contest
