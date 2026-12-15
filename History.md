@@ -190,3 +190,36 @@ B 組 38 題，五輪「head + 逐深度重映射不斷迭代在自己上一輪�
 | 面積比中位數 | 1.371 | **1.350** |
 
 兩個實務教訓：sweep2 的 dch map 在 deepsyn head 上會 assert（`Gia_ManChoiceLevel`），要先 `&dch; &st` 再 `&if`（成本降到 0.1–0.2 秒，而且是 83% 得獎點的來源）；後一輪用同名 knob 會覆寫舊檔，所以 manifest 要用前一律重測重驗。
+
+## 2026-12-15：填掉「低於結構 dmin」的淺槽，以及 CA 的中段
+
+15 個新點，全部 `&cec` 通過、深度都 ≤ 該題 VBS 最深：
+
+**A. 淺深度槽**（之前 `&if -g -D` 到不了的那些）
+
+| bench | 新點 | 填的深度 |
+|---|---|---|
+| ex203 / ex205 / ex221 | 10,661 / 11,166 / 17,336 @ lev16 | L16–18 / L16–19 |
+| ex223 | 27,718 @ lev17 | L17–19 |
+| ex225 | 40,097 @ lev16 | L16（唯一缺的） |
+| ex217 | 651 @ lev13 | L13–16 |
+| ex219 | 694 @ lev13、635 @ lev14 | L13–16 |
+| ex295 | 14,708 @ lev13 | L13 |
+
+方法是 **truth-table SOP + 反覆 `&if -g -K 9` remap**（自寫 balanced SOP：PLA cubes + timing-driven AND/OR tree），語意 pow seed 做 iterative remap 則把 ex217/219 從 lev20 壓到 13。
+
+**B. CA 中段**
+
+- ex299：8,760@73、4,736@74 → **VBS 深度 ≥73 全部滿分**（L38–72 仍缺）
+- ex295：3,046@54 … 2,312@57 → L54–62 從 20–38% 提到 **54–71%**
+
+量到的結構下限：CA staged round 的單一 local pair transition 最小 AIG 深度是 6，k=1..4 的 block 是 6/12/17-18/22-24（約 5.7–6 lev/round），iterative remap 可壓到 ~4.5 lev/round 但平台在 ex299 lev73 / ex295 lev54。
+
+被否決：`&if -g -D L` 對深 CA seed 不降到 cap 以下、LUT materialization 反而加深、折疊前 4 輪 truth table 無深度優勢（20.5k@15）、`&resub` 在此 ABC build 全部失敗。
+
+| | 前 | 後 |
+|---|---:|---:|
+| 新指標平均 | 0.8197 | **0.8253** |
+| 官方口徑（延伸） | 73.48 | **73.93** |
+| 深度覆蓋 | 96.2% | **97.2%** |
+| 前緣階數 | 1,476 | 1,489 |
