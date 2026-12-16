@@ -1,4 +1,13 @@
-# 重跑第十四輪
+# 重跑第十五輪專項
+
+使用 [第十五輪的資料與指令](Seed15) 重算固定與模擬分。重新產生首頁圖與各題放大圖只需 Python 和 Matplotlib。
+
+```sh
+python3 scripts/wiki_fronts.py experiments/2026-seed15 --out run/wiki15
+```
+
+## 第十四輪基準
+
 
 以 [這份程式快照](https://github.com/swear01/iwls-contest/commit/d143af2cd8942d8a16f614f432d7e24d42ba5566) 為準。以下都從 `iwls-contest` 的 repo 根目錄執行。
 

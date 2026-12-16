@@ -14,6 +14,7 @@
 | [12](https://github.com/swear01/iwls-contest/blob/d143af2cd8942d8a16f614f432d7e24d42ba5566/ladder/seed12/README.md) | 91.9353 | 91.9325 | 雙節點重寫與跨輸出共享 |
 | [13](https://github.com/swear01/iwls-contest/blob/d143af2cd8942d8a16f614f432d7e24d42ba5566/ladder/seed13/README.md) | 93.2951 | 93.4113 | 淺層結構與關鍵輸出 |
 | [14](https://github.com/swear01/iwls-contest/blob/d143af2cd8942d8a16f614f432d7e24d42ba5566/ladder/seed14/README.md) | 94.7214 | 95.0186 | 淺層合成、局部搜尋與最終重組 |
+| [15 專項](Seed15) | 94.7920 | 95.0909 | 選擇性解碼與不對稱子樹 |
 
 **第十四輪後的專項核查**　[ex285–289](Butterfly) 完成 30 個結構對照、既有前緣與跨隊分數核對。沒有改善點，前緣與分數未更動。[方法索引](Method)補入早期與後期重建方式。
 

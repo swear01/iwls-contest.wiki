@@ -30,4 +30,5 @@
 
 - [重跑與驗證](Reproduce)
 - [歷輪進度](History)
+- [第十五輪專項](Seed15)
 - [第十四輪紀錄](https://github.com/swear01/iwls-contest/blob/d143af2cd8942d8a16f614f432d7e24d42ba5566/ladder/seed14/README.md)
