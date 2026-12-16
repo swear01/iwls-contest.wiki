@@ -1,8 +1,8 @@
 **IWLS 2026**
 
-- [首頁](Home)
+- [100 題前緣圖](Home)
 - [成績](Results)
-- [100 題](table)
+- [逐題成績與放大圖](table)
 - [差距](Analysis)
 - [方法](Method)
 - [ex285–289](Butterfly)

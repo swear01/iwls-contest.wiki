@@ -21,8 +21,8 @@
 
 ![凍結基準與我方的 AND 數、面積比分布](images/figure-fronts.png)
 
-## 每題的深度與面積
+## 按題號看面積階梯
 
-每格比較一題，紅線為凍結基準，藍線為我方前緣。圖格標題的比值指標將 `VBS / 我方面積` 截到 2，基準為 1。請用[成績表](table)查百分制分數。[放大圖](images/fronts-grid.png)
+[回到 5 × 20 全圖](Home) · [原尺寸總圖](images/fronts-index.png) · [第十四輪報告原圖](images/fronts-grid.png)
 
-![100 題前緣圖](images/fronts-grid.png)
+[200–209](Fronts-200) · [210–219](Fronts-210) · [220–229](Fronts-220) · [230–239](Fronts-230) · [240–249](Fronts-240) · [250–259](Fronts-250) · [260–269](Fronts-260) · [270–279](Fronts-270) · [280–289](Fronts-280) · [290–299](Fronts-290)

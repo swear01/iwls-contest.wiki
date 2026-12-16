@@ -21,6 +21,16 @@ CHECK
 
 預期輸出為 `benchmarks 94.721356` 和 `joined 95.018585`。這只檢查已存的逐題分數。
 
+## 更新 100 題圖表
+
+使用同一輪的 `ladder/FRONTS.tsv`、`ladder/report` 和逐題分數。下列指令需要 Matplotlib，無需原始 AIG。
+
+```sh
+python3 scripts/wiki_fronts.py ladder/seed14 --out run/wiki
+```
+
+[繪圖程式](https://github.com/swear01/iwls-contest/blob/aa6546e8b70b6314168c2a54e5743ea157c118a6/scripts/wiki_fronts.py)會逐點核對面積、覆蓋數與固定分，產生 `images/fronts-index.png`、100 張放大圖及 10 頁 `Fronts-*.md`。發布前同步檢查首頁成績摘要、排名表和說明文字。首頁按題號排列，排名與跨隊散點圖保留在 [Results](Results)。
+
 ## 重建共同前緣
 
 需要 ABC、主辦方發布的賽事資料和排除清單。保留 `ladder/FRONTS.tsv` 相對路徑，重跑後比對輸出。公開隊伍的功能排除沿用主辦方判定，電路座標由 ABC 量測。
